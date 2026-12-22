@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F8F9FA">
+
+    <!-- Thanh tiêu đề phía trên -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="12dp"
+        android:background="#FFFFFF"
+        android:elevation="4dp">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_revert"
+            android:tint="#1565C0"
+            android:contentDescription="Quay lại" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="8dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="MÃ ĐỀ: "
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#0D47A1" />
+
+                <EditText
+                    android:id="@+id/etKeyCode"
+                    android:layout_width="104dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_edit_text_border"
+                    android:gravity="center"
+                    android:text="101"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#B71C1C"
+                    android:maxLength="6"
+                    android:inputType="number" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvQuizTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Bài thi: Tin học 6 | Chuẩn BGD 2025"
+                android:textSize="12sp"
+                android:textColor="#757575" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnSaveTop"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="💾 Lưu"
+            android:textSize="12sp"
+            android:backgroundTint="#2E7D32"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+    <!-- Thanh chuyển 3 Tab (Phần I, Phần II, Phần III) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:background="#ECEFF1">
+
+        <Button
+            android:id="@+id/btnTabPart1"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="Phần I (ABCD)"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:backgroundTint="#1565C0"
+            android:textColor="#FFFFFF"
+            android:layout_marginEnd="4dp" />
+
+        <Button
+            android:id="@+id/btnTabPart2"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="Phần II (Đúng/Sai)"
+            android:textSize="11sp"
+            android:textColor="#455A64"
+            android:layout_marginHorizontal="2dp" />
+
+        <Button
+            android:id="@+id/btnTabPart3"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="Phần III (Điền số)"
+            android:textSize="11sp"
+            android:textColor="#455A64"
+            android:layout_marginStart="4dp" />
+    </LinearLayout>
+
+    <!-- Khung thông tin hướng dẫn theo từng phần -->
+    <TextView
+        android:id="@+id/tvTabGuide"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Chọn 1 đáp án A, B, C hoặc D cho từng câu hỏi"
+        android:textSize="13sp"
+        android:textColor="#1976D2"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp"
+        android:background="#E3F2FD" />
+
+    <!-- 3 danh sách câu hỏi -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="8dp">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerEditP1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="visible" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerEditP2"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerEditP3"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- Nút lưu lớn ở đáy màn hình -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:background="#FFFFFF"
+        android:elevation="6dp">
+
+        <Button
+            android:id="@+id/btnSaveKeyBottom"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="💾 LƯU ĐÁP ÁN MÃ ĐỀ"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:backgroundTint="#1565C0"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+</LinearLayout>
