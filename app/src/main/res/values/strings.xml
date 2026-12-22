@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Chấm thi trắc nghiệm</string>
+    <string name="title_exams">Danh Sách Bài Chấm</string>
+    <string name="btn_new_exam">Tạo bài chấm mới</string>
+    <string name="btn_scan">Bắt đầu quét chấm</string>
+    <string name="btn_export_excel">Xuất kết quả Excel</string>
+    <string name="toggle_sbd">Quét Số báo danh (SBD)</string>
+</resources>
