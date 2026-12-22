@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingVertical="8dp"
+    android:paddingHorizontal="12dp"
+    android:background="@drawable/bg_item_key_row">
+
+    <TextView
+        android:id="@+id/tvQuestionNumberP3"
+        android:layout_width="80dp"
+        android:layout_height="wrap_content"
+        android:text="Câu 1:"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:textColor="#1A237E" />
+
+    <EditText
+        android:id="@+id/etAnswerValueP3"
+        android:layout_width="0dp"
+        android:layout_height="44dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_edit_text_border"
+        android:hint="Nhập số (VD: 3.14 hoặc -5)"
+        android:inputType="numberDecimal|numberSigned"
+        android:paddingHorizontal="12dp"
+        android:textSize="15sp"
+        android:textColor="#212121" />
+</LinearLayout>
