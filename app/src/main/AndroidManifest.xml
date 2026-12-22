@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+
+    <application
+        android:name=".ChamThiApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ChamThiTN2025">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.NewQuizActivity"
+            android:exported="false"
+            android:label="Tạo Bài Chấm Mới" />
+
+        <activity
+            android:name=".ui.QuizDetailActivity"
+            android:exported="false"
+            android:label="Chi Tiết Bài Chấm" />
+
+        <activity
+            android:name=".ui.AnswerKeyListActivity"
+            android:exported="false"
+            android:label="Quản Lý Đáp Án" />
+
+        <activity
+            android:name=".ui.EditAnswerKeyActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:label="Sửa Đáp Án Mã Đề" />
+
+        <activity
+            android:name=".ui.GradedListActivity"
+            android:exported="false"
+            android:label="Danh Sách Bài Đã Chấm" />
+
+        <activity
+            android:name=".ui.ScannerActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:label="Quét Chấm Phiếu" />
+
+        <activity
+            android:name=".ui.LogViewerActivity"
+            android:exported="false"
+            android:label="Nhật Ký Ứng Dụng" />
+
+        <activity
+            android:name=".ui.CrashReportActivity"
+            android:exported="false"
+            android:label="Báo Cáo Sự Cố" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+    </application>
+
+</manifest>
