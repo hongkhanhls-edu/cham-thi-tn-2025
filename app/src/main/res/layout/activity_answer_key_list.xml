@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F8F9FA"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="QUẢN LÝ ĐÁP ÁN (MÃ ĐỀ)"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#1565C0"
+        android:layout_marginBottom="12dp" />
+
+    <!-- Hàng 1: Nạp từ Excel & Xuất file mẫu -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <Button
+            android:id="@+id/btnImportExcel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="📥 Nạp Từ File Excel"
+            android:backgroundTint="#00796B"
+            android:textStyle="bold"
+            android:layout_marginEnd="4dp" />
+
+        <Button
+            android:id="@+id/btnExportSample"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="📄 Xuất File Mẫu"
+            android:backgroundTint="#546E7A"
+            android:layout_marginStart="4dp" />
+    </LinearLayout>
+
+    <!-- Hàng 2: Thêm thủ công & Nạp nhanh 101-104 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="12dp">
+
+        <Button
+            android:id="@+id/btnAddCode"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="+ Thêm Mã Đề"
+            android:backgroundTint="#1976D2"
+            android:layout_marginEnd="4dp" />
+
+        <Button
+            android:id="@+id/btnQuickDefaultCodes"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="⚡ Nạp Nhanh 101-104"
+            android:backgroundTint="#388E3C"
+            android:layout_marginStart="4dp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvEmptyCodes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Chưa có mã đề nào. Hãy bấm '📥 Nạp Từ File Excel' hoặc '+ Thêm Mã Đề'."
+        android:gravity="center"
+        android:padding="24dp"
+        android:textColor="#757575"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerKeyCodes"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>
