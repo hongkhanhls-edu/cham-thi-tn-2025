@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F5F5F5"
+    android:keepScreenOn="true"
+    android:forceDarkAllowed="false">
+
+    <!-- Thanh tiêu đề hướng dẫn phía trên giống QM2025 v1.5.8 -->
+    <TextView
+        android:id="@+id/tvGuide"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="4dp"
+        android:background="#FFF8E1"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp"
+        android:text="📐 CHẾ ĐỘ CĂN CHỈNH: Đặt 4 ô đen vào 4 góc xanh, khi báo OK hãy bấm [BẮT ĐẦU CHẤM]"
+        android:textColor="#E65100"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:gravity="center" />
+
+    <!-- Thanh tiến trình lấy nét & kiểm tra chéo (giống progressBar của QM2025 v1.5.8) -->
+    <ProgressBar
+        android:id="@+id/progressScanLock"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginBottom="4dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#00C853"
+        android:visibility="gone" />
+
+    <!-- Vùng khung ngắm Camera + 4 ô vuông xanh ở 4 góc + Ảnh kết quả dừng màn hình -->
+    <FrameLayout
+        android:id="@+id/viewfinderContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginHorizontal="6dp"
+        android:background="#000000">
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/previewView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- 4 ô vuông xanh lá ở 4 góc (0.14 * H) -->
+        <com.chamthi.tn2025.ui.CornerSquaresOverlayView
+            android:id="@+id/cornerOverlayView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Ảnh bài chấm đã vẽ điểm Đỏ & vòng tròn Xanh/Đỏ/Vàng (hiện lên khi dừng màn hình) -->
+        <ImageView
+            android:id="@+id/ivGradedResult"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#FFFFFF"
+            android:scaleType="fitCenter"
+            android:visibility="gone"
+            android:contentDescription="Kết quả bài chấm" />
+
+    </FrameLayout>
+
+    <!-- Cụm điều khiển phía dưới màn hình -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingVertical="8dp"
+        android:paddingHorizontal="10dp"
+        android:background="#FFFFFF">
+
+        <!-- Khi đang ở màn hình Camera (Chế độ Căn chỉnh hoặc Đang chấm) -->
+        <LinearLayout
+            android:id="@+id/layoutScanControls"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <Button
+                android:id="@+id/btnToggleAutoGrade"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1.3"
+                android:layout_marginEnd="4dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="6dp"
+                android:text="▶️ BẮT ĐẦU CHẤM"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:backgroundTint="#00C853"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnCapture"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="0.9"
+                android:layout_marginEnd="4dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="4dp"
+                android:text="📸 CHẤM LẺ"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:backgroundTint="#1976D2"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnToggleSbd"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginEnd="4dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="6dp"
+                android:text="SBD: BẬT"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="#1B5E20" />
+
+            <Button
+                android:id="@+id/btnToggleSound"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="8dp"
+                android:text="🔊"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="#37474F" />
+        </LinearLayout>
+
+        <!-- Khi đã chấm xong 1 tờ: Dừng lại hiện ảnh kết quả và nút [X] giống QM2025 v1.5.8 -->
+        <LinearLayout
+            android:id="@+id/layoutResultControls"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvFrozenSummary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Mã đề: 102 | Tổng: 5.25"
+                android:textColor="#D32F2F"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <Button
+                    android:id="@+id/btnCloseResult"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    android:singleLine="true"
+                    android:text="✕  ĐÓNG / CHẤM TIẾP"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:backgroundTint="#E53935"
+                    android:textColor="#FFFFFF" />
+
+                <Button
+                    android:id="@+id/btnPauseFromResult"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:paddingHorizontal="10dp"
+                    android:text="📐 CĂN LẠI"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="#E65100" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </FrameLayout>
+
+</LinearLayout>
